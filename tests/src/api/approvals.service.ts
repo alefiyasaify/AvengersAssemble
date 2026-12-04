@@ -8,6 +8,7 @@ export class ApprovalsService {
     private readonly claims: ClaimsService,
   ) {}
 
+<<<<<<< HEAD
   /** Every item in the inbox, following the cursor (a busy approver has far more than one page). */
   async inbox(): Promise<InboxItem[]> {
     const all: InboxItem[] = [];
@@ -18,6 +19,10 @@ export class ApprovalsService {
       cursor = (res.body as { next_cursor?: string | null }).next_cursor ?? undefined;
     } while (cursor && all.length < 3000);
     return all;
+=======
+  async inbox(): Promise<InboxItem[]> {
+    return itemsOf<InboxItem>(mustOk(await this.http.get('/api/v1/approvals/inbox', { limit: 100 }), 'inbox'));
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
   }
 
   async inboxClaimIds(): Promise<string[]> {

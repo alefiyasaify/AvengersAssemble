@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { makeInboxRoom } from '../../src/data/inbox';
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 import { STATUS } from '../../config/environments';
 import { describeTest } from '../../src/core/allure';
 import { expect, test } from '../../src/core/fixtures';
@@ -57,7 +60,10 @@ test.describe('End-to-end scenarios (ARD section 12)', () => {
     const e = await as('employee');
     const c = await submitTravel(e, 'E2E-003', inr(8000));
     const app = await ui('manager');
+<<<<<<< HEAD
     await makeInboxRoom(await as('manager'), [c.id]);
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await app.inbox.open('/manager/inbox');
     await app.inbox.row(c.claim_no).click();
     await app.review.approveButton().click();

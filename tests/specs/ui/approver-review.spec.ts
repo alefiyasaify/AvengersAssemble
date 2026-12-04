@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { makeInboxRoom } from '../../src/data/inbox';
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 import { STATUS } from '../../config/environments';
 import { describeTest } from '../../src/core/allure';
 import { expect, test } from '../../src/core/fixtures';
@@ -11,7 +14,10 @@ test.describe('Approver screens', () => {
     const employee = await as('employee');
     const claim = await submitTravel(employee, 'E2E03', inr(8000));
     const app = await ui('manager');
+<<<<<<< HEAD
     await makeInboxRoom(await as('manager'), [claim.id]);
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 
     await app.inbox.open('/manager/inbox');
     await expect(app.inbox.row(claim.claim_no)).toBeVisible();

@@ -11,18 +11,25 @@ Status values: `todo`, `in-progress`, `blocked`, `done`, `dropped`. Move finishe
 | AI-001 | Fill docs/00-project-overview.md and the Overview in CLAUDE.md | | docs | | done | Filled from UseCase.docx (A-0006) |
 | AI-002 | Replace placeholder team names in .github/CODEOWNERS | | infra | | todo | |
 | AI-003 | Decide hosting target for staging/production | | infra | | todo | PLAN D-002 |
-| AI-004 | Recreate git history in the cloned repo: commit P1-01 (`chore(infra): bootstrap repository`) and P1-02 (`feat(backend): scaffold FastAPI service`) separately | | infra | | todo | A-0002, A-0003 |
+| AI-004 | Recreate git history in the cloned repo: commit P1-01 (`chore(infra): bootstrap repository`) and P1-02 (`feat(backend): scaffold FastAPI service`) separately | | infra | | done | Repo cloned; history exists on main (A-0013) |
 | AI-005 | Add the tracking enforcement WORKFLOW.md describes but the repo lacks: `ACTIONS.md merge=union` in .gitattributes, "Tracking updated" PR-template checkbox, `scripts/check-tracking.sh`, tracking items in docs/10 | | infra | | in-progress | WORKFLOW.md s6. Done in A-0005: union merge, PR checkbox, docs/10 items. Left: `scripts/check-tracking.sh` + CI (Prompt 11, P1-07) |
 | AI-006 | Install pnpm (`winget install pnpm.pnpm` or `scripts/install-prereqs.ps1`) before P1-03; start Docker Desktop before P1-06 | | infra | | in-progress | pnpm done (12.23); Docker daemon still stopped |
-| AI-007 | Move the frontend CSP to per-request nonces (proxy.ts) and drop `'unsafe-inline'` scripts; requires dynamic rendering, measure the cost | | frontend | | todo | ADR-0008 |
+| AI-007 | Move the frontend CSP to per-request nonces (proxy.ts) and drop `'unsafe-inline'` scripts; requires dynamic rendering, measure the cost | | frontend | | dropped | Next.js CSP no longer applies, frontend is CRA (ADR-0012) |
 | AI-009 | Implement `scripts/progress.py` + `make progress` so the PROGRESS.md snapshot is generated, not hand-written | | infra | | todo | Prompt 11, P1-09 |
 | AI-010 | Re-align backend domain to the ARD (docs/14 section B), then write integration tests; coverage gate currently fails (63.96% < 85%) | | backend | | done | A-0007: 168 tests, coverage 86.97%; remaining gaps listed in docs/14 E |
-| AI-012 | Regenerate the frontend client from the new `backend/openapi.json` (`make gen-contract`, fix `make typecheck`) in a frontend PR with label `contract-change` | | frontend | | todo | A-0007; `make check-contract` fails until then |
+| AI-012 | Regenerate the frontend client from the new `backend/openapi.json` (`make gen-contract`, fix `make typecheck`) in a frontend PR with label `contract-change` | | frontend | | dropped | No generated TS client in the JS frontend (ADR-0012); see AI-018 |
 | AI-013 | Store `Idempotency-Key` + response for 24 h on mutating endpoints (ARD 7, C12) | | backend | | todo | A-0007, docs/14 E |
 | AI-014 | Integration tests for auth (login/lockout/refresh), org admin and policy admin endpoints (coverage 33-52% in those services) | | backend | | todo | A-0007 |
 | AI-015 | Team sign-off on docs/14 E1-E9 (rules built where the ARD is silent) | | docs | | todo | PLAN Q-04 |
-| AI-011 | Frontend features per ARD section 9 after the API matches the ARD | | frontend | | todo | docs/14 section D |
-| AI-008 | Real-browser check of the home page status card (deferred: Edge would not launch under automation here); cover it in the P1-05 smoke spec | | tests | | todo | A-0004 |
+| AI-011 | Frontend features per ARD section 9 after the API matches the ARD | | frontend | | done | Built; three screens still open, see AI-016 (A-0013) |
+| AI-008 | Real-browser check of the home page status card (deferred: Edge would not launch under automation here); cover it in the P1-05 smoke spec | | tests | | done | Covered by the tests/ pack (A-0011) |
+| AI-016 | Build the three screens still routed to ComingSoonPage: My spend, Team spend (`GET /dashboard/summary`), Delegation (`GET/POST /delegations`, `DELETE /delegations/{id}`) | | frontend | | todo | A-0013, PLAN P3-03/P3-06 |
+| AI-017 | Frontend tooling: `npm run lint` fails (ESLint 9 finds no `eslint.config.js`, CRA uses legacy `eslintConfig`); no unit or component tests exist (docs/10 wants 80% coverage); local `node_modules` is incomplete (no `react-scripts`), reinstall with `npm ci` | | frontend | | todo | A-0013 |
+| AI-018 | Reconcile docs and Makefile with the as-built stack (ADR-0012): root Makefile `gen-client`, `check-contract`, `typecheck`, `setup` call pnpm scripts that do not exist; docs 04, 06, 08, 09, 11, SKILLS.md and docs/prompts still describe Next.js, pnpm, pytest | | docs | | todo | A-0013 |
+| AI-019 | Fix the defects the test pack found: map the SQLite lock error to 409 `CLAIM_VERSION_CONFLICT` (backend, F-1); accessible names or test ids on Ant Design selects (frontend, F-2); then rerun to clear the 2 failing tests | | backend, frontend | | todo | A-0011 |
+| AI-020 | Release readiness not built: Dockerfiles and compose (P1-06), CI workflows (P1-07), `/metrics` + dashboard + alert on oldest pending approval (P3-08), scheduled backup and audit-chain verification, RPO/RTO, hosting decision (D-002, AI-003) | | infra | | todo | docs/15 section 11 |
+| AI-021 | Commit and review the uncommitted work on branch `Testing` (tests/ pack, docs/15, tracking updates, docs edits, removal of the ARD pdf and UseCase.docx from the root, new UseCaseDocuments/); confirm the pdf/docx deletions are intended since CLAUDE.md and ADR-0011 still cite the ARD file | | all | | todo | A-0013 |
+| AI-022 | Run the P4 items: security review against docs/12 (P4-01), performance budget (P4-02), backup/restore drill (P4-03), then v1.0.0 (P4-04); also run `pip-audit` and `npm audit` for the frontend | | all | | todo | PLAN Phase 4 |
 
 ## 2. Action log (append-only, newest at the bottom)
 

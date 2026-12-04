@@ -312,12 +312,17 @@ test.describe('Approval chain and state machine', () => {
       outcomes[`${name} send-back`] = (await m.approvals.actRaw(stepId, 'send-back', { comment: 'x', expected_version: claim.version })).status;
       outcomes[`${name} withdraw`] = (await e.http.post(`/api/v1/claims/${claim.id}/withdraw`, { expected_version: claim.version })).status;
     }
+<<<<<<< HEAD
     let paidFull = await head.claims.get((await head.claims.list({ status: 'PAID', scope: 'all', limit: 1 })).body.items[0].id);
     for (const candidate of (await head.claims.list({ status: 'PAID', scope: 'all', limit: 30 })).body.items) {
       const full = await head.claims.get(candidate.id);
       if (full.steps.length) { paidFull = full; break; } // auto-approved claims have no steps to act on
     }
     const paid = paidFull;
+=======
+    const paid = (await head.claims.list({ status: 'PAID', scope: 'all', limit: 1 })).body.items[0];
+    const paidFull = await head.claims.get(paid.id);
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     const lastStep = paidFull.steps[paidFull.steps.length - 1];
     outcomes['PAID approve'] = (await head.approvals.actRaw(lastStep.id, 'approve', { expected_version: paidFull.version })).status;
     outcomes['PAID send-back'] = (await head.approvals.actRaw(lastStep.id, 'send-back', { comment: 'x', expected_version: paidFull.version })).status;

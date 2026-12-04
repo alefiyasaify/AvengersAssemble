@@ -11,8 +11,12 @@ A-0014 after the close-out audit A-0013); where a capability is planned but not 
 | Backend | Built to the ARD, merged to `main`. 177 tests pass, 89.99% coverage; ruff, mypy and the OpenAPI drift check are clean |
 | Frontend | React 19 + Create React App + Ant Design 6 (ADR-0012). Built and merged. My spend, Team spend and Delegation are still placeholders (AI-016). No unit tests; `npm run lint` fails (no ESLint 9 config, AI-017) |
 | Tests | `tests/` Playwright + TypeScript: 100 scenarios, 219 tests, 217 pass, 2 open defects (AI-019). Last run was A-0011 |
+<<<<<<< HEAD
 | Docker | `docker-compose.yml` + `backend/Dockerfile` + `frontend/Dockerfile` (A-0013): `docker compose up -d --build --wait`, app on http://localhost:3000 |
 | Not built | CI, `/metrics` and alerts, scheduled backups, scheduled audit-chain check, hosting target (AI-020) |
+=======
+| Not built | Docker/compose, CI, `/metrics` and alerts, scheduled backups, scheduled audit-chain check, hosting target (AI-020) |
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 | Uncommitted | tests pack, this runbook and the doc updates are on branch `Testing` (AI-021) |
 | Tracking | `PLAN.md` (phase 4, 56% of tasks done), `PROGRESS.md`, `ACTIONS.md` open items AI-016..AI-022 |
 
@@ -69,6 +73,7 @@ Always run `alembic upgrade head` **before** starting a new backend version. Mig
 be backwards compatible with the previous version, so a rollback of the app does not need a
 downgrade. `make seed` refuses to run on a non-empty DB; never run it in production.
 
+<<<<<<< HEAD
 ### Docker (full stack)
 ```bash
 cp .env.example .env        # set SECRET_KEY (32+ characters) and SEED_DEMO_PASSWORD
@@ -81,6 +86,10 @@ docker compose down -v                 # stop and DELETE the data (the next star
 - The backend container applies migrations on every start and seeds only the first time (marker `/app/data/.seeded` in the volume). Set `SEED_ON_START=false` for an empty system (then create the head user yourself).
 - Run exactly one backend container per volume (SQLite). The data and uploaded receipts are in the volume; back it up with `docker run --rm -v avengers_assemble_expenseflow-data:/d -v "$PWD":/b alpine tar czf /b/expenseflow-data.tgz -C /d .`.
 - Run the Playwright pack against it: `EF_DEMO_PASSWORD=<SEED_DEMO_PASSWORD> EF_BACKEND_URL=http://localhost:8000 npm test` in `tests/` (it creates QA users and claims, so use a throwaway volume).
+=======
+Docker (`make up`) is described in docs/08 but there is no `docker-compose.yml` or Dockerfile in the
+repo yet (PLAN P1-06). Until then the services run directly on the host.
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 
 ## 4. Health checks
 | Check | Command | Healthy |
@@ -198,7 +207,11 @@ and the WAL), compare with the latest good backup to find when the break appeare
 6. **Record**: add an `ACTIONS.md` entry (type incident) with cause, fix, and follow-up action items. Security or data-exposure incidents also follow SECURITY.md.
 
 ## 12. Known gaps (do not assume these exist)
+<<<<<<< HEAD
 - Docker is for local and demo use (HTTP only, no TLS, one backend, no backups, `SECRET_KEY` from `.env`); no CI workflows or deploy pipeline in the repo (P1-07). Tracked as AI-020.
+=======
+- No Dockerfiles or compose file (PLAN P1-06); no CI workflows or deploy pipeline in the repo (P1-07). Tracked as AI-020.
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 - Three UI screens are placeholders: My spend, Team spend, Delegation (AI-016). The delegation API works (`/api/v1/delegations`) but has no screen.
 - Frontend: no unit tests, lint broken (AI-017). Root `make gen-client`, `check-contract` (frontend half), `typecheck` and `e2e` point at things that do not exist (AI-018); use `make gen-openapi`, `make -C backend check-openapi` and `npm` in `tests/`.
 - Security review, performance budget, restore drill and v1.0.0 are not done (AI-022).

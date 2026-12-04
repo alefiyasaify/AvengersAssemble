@@ -79,13 +79,20 @@ export class ConfigAdmin {
 
   async withConfig<T>(change: Partial<AppConfig>, fn: () => Promise<T>): Promise<T> {
     const before = mustOk(await this.config(), 'read config');
+<<<<<<< HEAD
     // Restore only the keys that were changed: the update schema rejects read-only fields such as timezone.
     const restore = Object.fromEntries(Object.keys(change).map((k) => [k, before[k as keyof AppConfig]]));
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     mustOk(await this.head.http.put('/api/v1/admin/config', change), 'change config');
     try {
       return await fn();
     } finally {
+<<<<<<< HEAD
       mustOk(await this.head.http.put('/api/v1/admin/config', restore), 'RESTORE config (global state would be left changed)');
+=======
+      await this.head.http.put('/api/v1/admin/config', before);
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     }
   }
 
@@ -99,7 +106,11 @@ export class ConfigAdmin {
     try {
       return await fn();
     } finally {
+<<<<<<< HEAD
       mustOk(await this.head.http.put('/api/v1/admin/approval-levels', { levels: before }), 'RESTORE approval levels (global state would be left changed)');
+=======
+      await this.head.http.put('/api/v1/admin/approval-levels', { levels: before });
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     }
   }
 }

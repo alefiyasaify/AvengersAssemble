@@ -4,9 +4,13 @@ allure-report/
 playwright-report/
 cucumber-report/
 test-results/
+<<<<<<< HEAD
 results/
 .features-gen/
 .state/
+=======
+.features-gen/
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 logs/
 env/*.env
 .env

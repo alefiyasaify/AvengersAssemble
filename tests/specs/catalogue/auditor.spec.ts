@@ -19,10 +19,18 @@ test.describe('Auditor review queue', () => {
     const atAuditor = await submitTravel(e, 'AUD-001 auditor', inr(30000));
     await m.approvals.decide(atAuditor.id, 'approve');
     const atManager = await submitTravel(e, 'AUD-001 manager', inr(30000));
+<<<<<<< HEAD
     const rows = (await a.review.queueAll()) as Summary[];
     expect(rows.map((c) => c.id)).toContain(atAuditor.id);
     expect(rows.map((c) => c.id), 'a claim still at the manager is not listed').not.toContain(atManager.id);
     for (const c of rows) expect(c.status === STATUS.pendingAuditor || c.sample_audit_pending, `${c.claim_no} (${c.status})`).toBe(true);
+=======
+    const res = await a.review.queueRaw({ limit: 100 });
+    expect(res.status).toBe(200);
+    expect(ids(res)).toContain(atAuditor.id);
+    expect(ids(res), 'a claim still at the manager is not listed').not.toContain(atManager.id);
+    for (const c of res.body.items as Summary[]) expect(c.status === STATUS.pendingAuditor || c.sample_audit_pending, `${c.claim_no} (${c.status})`).toBe(true);
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
   });
 
   test('TC-AUD-002 Queue filter by status (tabs) with the filter reflected in the URL @catalogue @ui', async ({ as, ui }) => {
@@ -61,10 +69,18 @@ test.describe('Auditor review queue', () => {
     for (const c of [atMin, inside, above]) await m.approvals.decide(c.id, 'approve');
     const to = new Date(Date.now() + 60_000).toISOString();
     const from30 = new Date(Date.now() - 30 * 86_400_000).toISOString();
+<<<<<<< HEAD
     const rows = await a.review.queueAll({ min_payable_paise: inr(25000), max_payable_paise: inr(50000), submitted_from: from30, submitted_to: to });
     expect(rows.map((c) => c.id)).toEqual(expect.arrayContaining([atMin.id, inside.id]));
     expect(rows.map((c) => c.id), 'above the range').not.toContain(above.id);
     for (const c of rows) {
+=======
+    const res = await a.review.queueRaw({ min_payable_paise: inr(25000), max_payable_paise: inr(50000), submitted_from: from30, submitted_to: to, limit: 100 });
+    expect(res.status).toBe(200);
+    expect(ids(res)).toEqual(expect.arrayContaining([atMin.id, inside.id]));
+    expect(ids(res), 'above the range').not.toContain(above.id);
+    for (const c of res.body.items) {
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
       expect(c.payable_paise).toBeGreaterThanOrEqual(inr(25000));
       expect(c.payable_paise).toBeLessThanOrEqual(inr(50000));
     }
@@ -201,8 +217,12 @@ test.describe('Sample audit', () => {
   test('TC-AUD-017 Auto-approved claims are sampled at about 10% (seed history) @catalogue @approvals', async ({ as }) => {
     await describeTest(ref('TC-AUD-017'));
     const h = await as('head');
+<<<<<<< HEAD
     const from = new Date(Date.now() - 360 * 86_400_000).toISOString().slice(0, 10); // the seeded history; QA claims are dated earlier
     const res = await h.http.get('/api/v1/dashboard/summary', { from, to: new Date().toISOString().slice(0, 10) });
+=======
+    const res = await h.ops.dashboardRaw();
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     const body = res.body as unknown as { sample_audit: { pending: number; passed: number; failed: number }; approval_time: { auto_approved_count: number } };
     const sampled = body.sample_audit.pending + body.sample_audit.passed + body.sample_audit.failed;
     const rate = sampled / body.approval_time.auto_approved_count;

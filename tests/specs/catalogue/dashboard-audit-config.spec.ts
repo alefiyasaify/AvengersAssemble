@@ -252,6 +252,7 @@ test.describe('Audit trail', () => {
     expect((await other.http.get(`/api/v1/claims/${c.id}/timeline`)).status).toBe(404);
   });
 
+<<<<<<< HEAD
   test('TC-TRL-011 Auditor and head can query all events with filters @catalogue @audit', async ({ as }) => {
     await describeTest(ref('TC-TRL-011'));
     const [e, a, h] = [await as('employee'), await as('auditor'), await as('head')];
@@ -264,6 +265,8 @@ test.describe('Audit trail', () => {
     expect((await e.http.get('/api/v1/audit-events', { claim_id: c.id })).status, 'employees may not query the audit trail').toBe(403);
   });
 
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
   test('TC-TRL-012 Auto-approval event has actor SYSTEM and the policy version @catalogue @audit', async ({ as }) => {
     await describeTest(ref('TC-TRL-012'));
     const e = await as('employee');

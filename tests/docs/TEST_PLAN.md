@@ -104,6 +104,7 @@ empty (not forbidden) approvals inbox and delegation list.
 - Shared SQLite means workers default to 1; raising `WORKERS` needs the database-lock finding (F-1) fixed first.
 - The UI is still being built (several screens are "coming soon"); update `src/pages` and the features as screens land.
 - Provisioned users accumulate; reseed between long campaigns.
+<<<<<<< HEAD
 
 ## 9. Test case catalogue (UseCaseDocuments/ExpenseFlow_Test_Cases.xlsx)
 
@@ -162,3 +163,5 @@ five, one per browser profile), two are the existing concurrency tests (AP-10 an
   An earlier version of the restore helper silently failed and left the limit at 2,000 and the sample rate at 100%; it was fixed
   and the live values were verified back at 5,000 and 10%.
 - Test dates are unique per call from a counter kept in `tests/.state/date-counter` (shared by all workers and runs).
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e

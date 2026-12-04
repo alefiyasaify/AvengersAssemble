@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { makeInboxRoom } from '../data/inbox';
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 import { expect } from '@playwright/test';
 import { LineInput } from '../api/types';
 import { isolatedDate } from '../data/dates';
@@ -211,9 +214,14 @@ Then('My claims shows its summary', async ({ world }) => {
 
 // ---------- approver screens ----------
 
+<<<<<<< HEAD
 When('the manager opens the claim from the inbox', async ({ world, as }) => {
   const { inbox, page } = world.browser;
   await makeInboxRoom(await as('manager'), [world.claim.id]);
+=======
+When('the manager opens the claim from the inbox', async ({ world }) => {
+  const { inbox, page } = world.browser;
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
   await inbox.open('/manager/inbox');
   await expect(inbox.row(world.claim.claim_no)).toBeVisible();
   await inbox.row(world.claim.claim_no).click();

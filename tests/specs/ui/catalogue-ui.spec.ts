@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { makeInboxRoom } from '../../src/data/inbox';
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 import AxeBuilder from '@axe-core/playwright';
 import { createUser, loginAs } from '../../src/api/admin';
 import { Session } from '../../src/api/session';
@@ -81,7 +84,10 @@ test.describe('Approver review screen', () => {
     const first = await submitTravel(e, 'UI-006 a', inr(8000));
     const second = await submitTravel(e, 'UI-006 b', inr(8001));
     const app = await ui('manager');
+<<<<<<< HEAD
     await makeInboxRoom(await as('manager'), [first.id, second.id]);
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await app.inbox.open('/manager/inbox');
     await expect(app.inbox.row(first.claim_no)).toBeVisible();
     await expect(app.inbox.row(second.claim_no)).toBeVisible();
@@ -149,6 +155,7 @@ test.describe('Queue state and audit screen', () => {
   test('TC-AUD-016 Select-all-matching states the exact count and value @catalogue @ui', async ({ as, ui }) => {
     await describeTest(ref('TC-AUD-016'));
     const [e, m] = [await as('employee'), await as('manager')];
+<<<<<<< HEAD
     const tag = `T${Date.now().toString(36)}`;
     for (let i = 0; i < 3; i++) await m.approvals.decide((await submitTravel(e, `AUD-016 ${tag} ${i}`, inr(30000 + i))).id, 'approve');
     const app = await ui('auditor');
@@ -156,6 +163,14 @@ test.describe('Queue state and audit screen', () => {
     await app.queue.search().fill(tag);
     await expect(app.page.getByRole('row').filter({ hasText: tag })).toHaveCount(3);
     await app.page.locator('.ant-table-thead input[type="checkbox"]').check();
+=======
+    for (let i = 0; i < 3; i++) await m.approvals.decide((await submitTravel(e, `AUD-016 ${i}`, inr(30000 + i))).id, 'approve');
+    const app = await ui('auditor');
+    await app.queue.open();
+    await app.queue.search().fill('AUD-016');
+    await expect(app.page.getByRole('row').filter({ hasText: 'AUD-016' })).toHaveCount(3);
+    await app.page.getByRole('checkbox', { name: /select all/i }).check();
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await expect(app.page.getByText(/3 selected/)).toBeVisible();
     await expect(app.page.getByText(/in total/), 'the bar states the total value before the action').toBeVisible();
   });
@@ -252,7 +267,10 @@ test.describe('Accessibility', () => {
     ['Dashboard', 'head', '/head/dashboard'],
   ];
   test('TC-UI-014 Accessibility scan finds no critical or serious issues @catalogue @ui', async ({ ui, guest }) => {
+<<<<<<< HEAD
     test.setTimeout(240_000);
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await describeTest(ref('TC-UI-014'));
     const problems: string[] = [];
     const scan = async (name: string, page: import('@playwright/test').Page) => {

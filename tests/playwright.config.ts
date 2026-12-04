@@ -37,7 +37,11 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: [
     ['list'],
+<<<<<<< HEAD
     ['json', { outputFile: process.env.PLAYWRIGHT_JSON_OUTPUT_NAME ?? 'results/results.json' }],
+=======
+    ['json', { outputFile: 'test-results/results.json' }],
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     ['html', { open: 'never', outputFolder: 'playwright-report' }],
     cucumberReporter('html', { outputFile: 'cucumber-report/index.html' }),
     [

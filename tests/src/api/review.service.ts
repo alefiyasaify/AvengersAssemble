@@ -23,6 +23,7 @@ export class ReviewService {
     return this.http.get('/api/v1/sample-audits', { limit: 100, ...(status ? { status } : {}) });
   }
 
+<<<<<<< HEAD
   /** Every sample audit with this status, following the cursor (there can be hundreds pending). */
   async sampleAudits(status?: string): Promise<SampleAudit[]> {
     const all: SampleAudit[] = [];
@@ -45,6 +46,10 @@ export class ReviewService {
       cursor = (res.body as { next_cursor?: string | null }).next_cursor ?? undefined;
     } while (cursor && all.length < 5000);
     return all;
+=======
+  async sampleAudits(status?: string): Promise<SampleAudit[]> {
+    return itemsOf<SampleAudit>(mustOk(await this.sampleAuditsRaw(status), 'sample audits'));
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
   }
 
   resolveSampleRaw(sampleId: string, result: 'PASSED' | 'FAILED', note?: string): Promise<ApiResult<unknown>> {

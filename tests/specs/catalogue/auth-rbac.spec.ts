@@ -9,9 +9,12 @@ import { submitTravel } from '../../src/data/scenarios';
 
 const ref = (id: string) => ({ epic: 'Catalogue', feature: id.split('-')[1], severity: 'critical' as const, ref: id });
 
+<<<<<<< HEAD
 /** Sign-in is limited to 30 a minute per client; earlier tests in this file use most of it. */
 const settleSignInLimit = () => new Promise((r) => setTimeout(r, 62_000));
 
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 test.describe('Authentication and session', () => {
   test('TC-AUTH-001 Login succeeds for each role with valid credentials @catalogue @regression', async ({ as, env, guest }) => {
     await describeTest(ref('TC-AUTH-001'));
@@ -66,8 +69,11 @@ test.describe('Authentication and session', () => {
   });
 
   test('TC-AUTH-004 Account locks after 5 failed attempts @catalogue @security', async ({ as, env }) => {
+<<<<<<< HEAD
     test.setTimeout(120_000);
     await settleSignInLimit();
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await describeTest(ref('TC-AUTH-004'));
     const head = await as('head');
     const user = await createUser(head, { label: 'Lock' });
@@ -80,8 +86,11 @@ test.describe('Authentication and session', () => {
   });
 
   test('TC-AUTH-006 Inactive employee cannot log in @catalogue @security', async ({ as, env }) => {
+<<<<<<< HEAD
     test.setTimeout(120_000);
     await settleSignInLimit();
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
     await describeTest(ref('TC-AUTH-006'));
     const head = await as('head');
     const user = await createUser(head, { label: 'Inactive' });

@@ -42,6 +42,7 @@ npm test                                    # features AND specs, everything
 Tags: `@smoke @regression @e2e @policy @approvals @payout @security @rbac @audit @ops @claims @ui @mobile @readonly`,
 and severity tags on scenarios (`@blocker @critical`).
 
+<<<<<<< HEAD
 ## Test case catalogue
 
 `UseCaseDocuments/ExpenseFlow_Test_Cases.xlsx` is the master list (323 cases). Tests whose title starts with a case id
@@ -56,6 +57,8 @@ Cases that are not Playwright tests (database checks, not built yet, manual) liv
 Optional: set `EF_BACKEND_LOG` to the backend's log file to run the "no secrets in logs" checks (TC-AUTH-013, TC-SEC-026).
 `results/` and `.state/` are generated and git-ignored; `npm test` replaces `results/results.json`, so copy it away first.
 
+=======
+>>>>>>> ece0be1ca3fec62586541ecdf58c2edc6463e77e
 ## Reports
 
 **Allure** (needs Java 8+ for the CLI):
