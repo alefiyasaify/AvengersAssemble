@@ -1,5 +1,11 @@
 # 11 Onboarding (target: productive in 15 minutes)
 
+<<<<<<< Updated upstream
+=======
+> **Stack note (2026-11-27, ADR-0012):** use `npm` (not pnpm) in `frontend/` and `tests/`; `make up` / `docker compose up -d --build --wait` runs the whole stack (see `docs/15-runbook.md`); run E2E with `npm test` in `tests/` against a running stack (`make e2e` is a no-op). Operations guide: `docs/15-runbook.md`.
+> Reconciling the rest of this file is tracked as AI-018.
+
+>>>>>>> Stashed changes
 ## Prerequisites
 Git, Docker Desktop (Compose v2), Node LTS + pnpm, Python 3.12 + uv, GNU make, pre-commit. Optional: Claude Code.
 
@@ -20,7 +26,7 @@ Windows notes:
 3. Put a `SECRET_KEY` in `backend/.env` (`python -c "import secrets; print(secrets.token_urlsafe(48))"`), then `make migrate` and `make dev` (backend on :8000, frontend on :3000). For demo data run `make seed` on an empty database instead of `make migrate`: it migrates, loads 150 employees and 3,000 claims through the real services (about 4 minutes), writes `backend/app/seeds/seed_manifest.json` and prints one demo login per role once
 4. Open http://localhost:3000 (the System status card should say Operational) and http://localhost:8000/docs
 5. `make lint typecheck test` and `make check-contract` to confirm your environment is healthy (`make e2e` once `tests/` exists, P1-05)
-6. Full stack in containers: `make up` (once Docker files exist, P1-06)
+6. Full stack in containers: `cp .env.example .env`, set `SECRET_KEY`, then `make up` (or `docker compose up -d --build --wait`); open http://localhost:3000
 
 ### Backend without uv (plain venv + pip)
 Python **3.12** is required. From `backend/`:

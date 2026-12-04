@@ -166,3 +166,73 @@ IDs: take the next number after the last entry. If two entries collide after a m
 - Migration: none
 - Verification: `pytest app/modules/auth app/modules/org`: 9 passed; full `pytest --cov`: 177 passed, coverage 89.99%; `ruff check`, `ruff format --check`, `lint-imports` (13 kept), `mypy` (123 files), `export_openapi --check`: pass
 - Follow-ups: none new
+
+### A-0011 | 2026-11-27 | tests | Playwright + TypeScript pack: BDD features, specs, Allure, Winston (3 logs)
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: test
+- Plan refs: P1-05 (tests scaffold; the team chose TypeScript instead of the Python plan)
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: Rebuilt `tests/` against the real contract (`backend/openapi.json`) and the real React/Ant Design UI. API services, page objects (roles, labels, text; the UI has no test ids), data factories, step definitions. 100 Gherkin scenarios (`features/api|ui|mobile`, run through `playwright-bdd`) and 119 spec tests (`specs/*`) share fixtures. Winston writes `logs/app-<date>.log` (daily), `logs/execution.log` (latest run only, reset in `global-setup.ts`) and `logs/error.log` (all failures). Allure report with epic/feature/severity/traceability and a per-test log attachment. The pack provisions its own employees and managers through the head's admin API (the seed does not link its demo employee to its demo manager). `tests/CLAUDE.md`, README and `docs/TEST_PLAN.md` rewritten.
+- Files/areas touched: tests/ only (+ ACTIONS.md). `frontend/` and `backend/` not changed.
+- Contract impact: none
+- Dependencies (tests/): + `playwright-bdd` (compile Gherkin features to Playwright specs so one runner executes features and specs), + `winston-daily-rotate-file` (one app log per day)
+- Verification (stack: backend on :8000 with a scratch seeded DB, CRA frontend on :3000; password via EF_DEMO_PASSWORD): `npx tsc --noEmit`: pass; `npm test` (219 tests: specs + features): 217 passed, 2 failed; `npm run allure:generate`: report written; the 3 log files written and error.log holds only the failures. Both failures are finding F-1: two simultaneous approvals of one step return 500 (`sqlite3.OperationalError: database is locked`) instead of 409 (ARD 7 / C12). NOT run: Firefox/WebKit, staging/qa environments, `workers` > 1.
+- Follow-ups: AI-new: backend to map the SQLite lock error to 409 `CLAIM_VERSION_CONFLICT` (F-1); frontend to add accessible names / test ids to Ant Design selects (F-2); `/metrics` test once P3-08 lands; extend UI suites as the "coming soon" screens ship
+
+### A-0012 | 2026-11-27 | docs | Operations runbook
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: docs
+- Plan refs: P3-08 (runbook part), P4-03 (restore drill procedure documented, drill not run)
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: new `docs/15-runbook.md` (config, start/stop, health checks, logs, backup/restore, routine ops, audit-chain check, troubleshooting, incident steps, known gaps); index row in `docs/CLAUDE.md`.
+- Contract impact: none
+- Migration: none
+- Verification: content derived from reading Makefiles, `config.py`, `db.py`, `openapi.json` paths, auth lockout code and docs/03, 08, 11. No command in the runbook was executed (backup/restore and audit-chain snippets are untested).
+- Follow-ups: run and time the restore drill (P4-03); add Docker/compose, `/metrics`, scheduled backup and audit verification (then update the runbook); define RPO/RTO. Note: CLAUDE.md and docs/04 still say Next.js but `frontend/` is react-scripts (CRA).
+
+### A-0013 | 2026-11-27 | docs | Close-out audit and update of all tracking and status docs
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: docs
+- Plan refs: all phases (PLAN statuses reconciled), P4-*
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: PLAN.md (task statuses, phase and milestone status, D-005, change history); PROGRESS.md (snapshot, focus, milestones, metrics, blockers, weekly report); ACTIONS.md open items (AI-004, 007, 008, 011, 012 closed; AI-016..AI-022 added); ADR-0012 (as-built frontend and test stack) superseding ADR-0004, 0005, 0008; README.md, CLAUDE.md, CHANGELOG.md, docs/CLAUDE.md, docs/01, docs/15 aligned to the code.
+- Contract impact: none
+- Migration: none
+- Verification (run in backend/): `uv run pytest -q --cov`: 177 passed, coverage 89.99% (gate 85%); `uv run ruff check .`: pass; `uv run mypy`: no issues in 123 files; `uv run python -m scripts.export_openapi --check`: up to date. Frontend: `npm run lint` FAILED (no ESLint 9 config), `npm test` and `npm run build` could not run (`react-scripts` missing from the local node_modules); not fixed, logged as AI-017. Tests pack: not re-run in this session; the 217/219 result is from A-0011. `make lint-imports`, `pip-audit`, `npm audit`, docker, CI: not run / do not exist.
+- Follow-ups: AI-016 to AI-022
+
+### A-0014 | 2026-11-27 | docs | Runbook refreshed with the close-out state
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: docs
+- Plan refs: P3-08 (runbook), P4-03
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: `docs/15-runbook.md`: added section 0 (release status), section 8 (running the test pack, known 2 failures), renumbered later sections, release step gated on AI-020..AI-022, known gaps extended (placeholder screens, frontend tooling, Makefile targets). Also removed stack opinions from ADR-0012, PLAN R-04 and PROGRESS at the user's request (the stack is not up for change).
+- Contract impact: none
+- Migration: none
+- Verification: documentation only; commands in the runbook were taken from `tests/README.md`, the Makefiles and config, and were not executed in this session.
+- Follow-ups: AI-016..AI-022 unchanged
+
+### A-0012 | 2026-11-30 | tests | Test case catalogue automated; execution status written to ExpenseFlow_Test_Cases.xlsx
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: test
+- Plan refs: P1-05
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: Automated the catalogue in UseCaseDocuments/ExpenseFlow_Test_Cases.xlsx (323 cases): 271 cases have a Playwright test whose title starts with the case id (specs/catalogue, specs/ui/catalogue-*, specs/cross-browser). Added helpers (ConfigAdmin with guaranteed restore, seeded employee/manager pair for payout, temp users, paged inbox/queue/sample lists), a persisted unique-date counter, global-setup provisioning of QA users, sign-in rate-limit handling, five browser profiles, and scripts/update_test_cases.py which writes Test Status and Actual Results into the workbook. Database-level cases (hash format, audit triggers, hash chain, state-machine trigger) were run by script on a COPY of the scratch DB; results and not-automated reasons are in tests/docs/catalogue-manual.json. tests/ docs updated (README, CLAUDE.md, TEST_PLAN section 9).
+- Files/areas touched: tests/ and UseCaseDocuments/ExpenseFlow_Test_Cases.xlsx (columns I and J only). frontend/ and backend/ not changed.
+- Contract impact: none
+- Dependencies (tests/): + `@axe-core/playwright` (accessibility scan, TC-UI-014). Python `openpyxl` is needed only to run update_test_cases.py.
+- Verification: full run `npm test` against the scratch DB (backend :8000, CRA frontend :3000): 503 tests, 453 passed, 50 failed (47 catalogue tests, AP-10 and its feature twin = known concurrency 500, one unexplained intermittent older UI test). Workbook result: 243 Pass, 45 Fail, 10 Blocked, 25 Not Run. `npx tsc --noEmit`: pass. Backend unit evidence: `pytest app/modules/payouts tests/test_db.py`: 27 passed. alembic upgrade/downgrade/upgrade on an empty DB: pass. NOT run: PostgreSQL, Docker, CI pipeline gates, make targets, fault-injection cases, manual visual/device cases.
+- Found and fixed in the pack during this session: the config-restore helper silently failed (left auto-approve limit at 2,000 and sample rate 100%; restored and verified 5,000 / 10%); test dates collided after worker restarts; the approval inbox shows only 100 items, so inbox tests clear old QA items first.
+- Follow-ups: backend: map SQLite lock errors to 409 (APR-022/023, PAY-004, SEC-013, CLM-029), store Idempotency-Key (AI-013), revoke/rotate tokens on logout and refresh, read role per request, register the audit router, add security headers; frontend: autosave, inline validation, filter state in URL, review_duration telemetry, accessibility fixes; QA: investigate the intermittent `UI-02 auditor` failure and the TC-UI-019 timeouts on a DB at seed volume.
+
+### A-0013 | 2026-12-04 | infra | Docker deployment: backend and frontend images, compose, demo seed on first start
+- By: agent (Claude Code, claude-sonnet-5-5) on behalf of a team member
+- Type: feat
+- Plan refs: P1-06
+- Branch / PR / commits: branch `Testing` (local, not committed)
+- What changed: Added `docker-compose.yml`, `backend/Dockerfile` (python:3.12-slim, non-root, named volume for the SQLite DB and receipts, entrypoint applies migrations and seeds once), `frontend/Dockerfile` (node:24 build, nginx:1.27 serves the build and proxies `/api`, `/healthz`, `/readyz`), `.dockerignore` files, `.env.example`. Docs updated: runbook (section 3 and known gaps), onboarding note, root CLAUDE.md.
+- Files/areas touched: docker-compose.yml, .env.example, backend/{Dockerfile,docker-entrypoint.sh,.dockerignore}, frontend/{Dockerfile,nginx.conf,.dockerignore}, docs/15-runbook.md, docs/11-onboarding.md, CLAUDE.md. No application code changed.
+- Contract impact: none
+- Dependencies: none added (base images python:3.12-slim, node:24-alpine, nginx:1.27-alpine).
+- Verification: `docker compose build` ok; `docker compose up -d --wait`: backend and frontend healthy (first start seeded 3,000 claims, 4 minutes); page, SPA route, /healthz, /readyz, /api/v1/version return 200 on :3000; head login sets cookies through nginx and /me, claims (3,016) and dashboard answer; `docker compose restart backend`: no reseed, data intact. NOT run: the Playwright pack against the containers, `make up` itself (GNU make not installed), TLS, backups.
+- Follow-ups: CI image build (P1-07), `docker compose --profile e2e` stack for the test pack (AI-018), TLS and a real SECRET_KEY store for any shared environment.

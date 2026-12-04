@@ -16,6 +16,9 @@ Python 3.12, pytest, pytest-playwright, pytest-xdist, Schemathesis, polyfactory/
 ## Layout
 `e2e/pages` page objects, `e2e/flows` reusable actions, `e2e/specs` tests, `contract/`, `data/` factories, `utils/`, `conftest.py` fixtures.
 
+## Test case catalogue
+`../UseCaseDocuments/ExpenseFlow_Test_Cases.xlsx` is the master list. A test title starts with its case id (`TC-XXX-nnn`); `scripts/update_test_cases.py` writes status and actual result back (see README). Non-Playwright results go in `docs/catalogue-manual.json`. Tests that change global settings must use `ConfigAdmin.with*` (it restores and fails loudly). Use `isolatedDate()` for dates (unique per call, counter in `.state/`). Test data accumulates: use a throwaway DB.
+
 ## Rules
 - Selectors: `get_by_role` / `get_by_label` first; `data-testid` only when necessary; no layout-bound CSS/XPath.
 - No `sleep`; use web-first assertions and auto-waiting.

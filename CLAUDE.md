@@ -41,7 +41,7 @@ Browser calls `/api/*` on the frontend origin; Next.js rewrites proxy it to the 
 - `make doctor` check prerequisites (`scripts/install-prereqs.ps1` installs them on Windows)
 - `make setup` install everything
 - `make dev` run backend and frontend locally
-- `make up` / `make down` run the full stack in Docker (after P1-06)
+- `make up` / `make down` run the full stack in Docker (`docker-compose.yml`; copy `.env.example` to `.env` first; app on http://localhost:3000; see `docs/15-runbook.md`)
 - `make test` / `make lint` / `make typecheck` run all checks
 - `make gen-openapi` export the OpenAPI spec, `make gen-client` regenerate the TS client, `make gen-contract` both
 - `make check-contract` fail if the spec or the TS client is out of sync with the backend code
